@@ -524,10 +524,12 @@ a:focus-visible,.btn:focus-visible,.c-card:focus-visible,.net-btn:focus-visible,
   .back-top{right:16px;bottom:16px}
   .nav ul{display:none}
   .command-open{margin-left:auto}
-  .hero{grid-template-columns:1fr;padding-top:138px;min-height:auto}
-  .hero-r{display:none}
+  .hero{grid-template-columns:1fr;gap:8px;padding-top:104px;min-height:auto;scroll-margin-top:72px}
+  .hero-r{display:grid;height:clamp(280px,82vw,360px);margin-top:12px}
+  .hint{width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.45}
   .hero h1{margin-top:8px}
   .sec{padding:62px 5vw}
+  .sec[id]{scroll-margin-top:72px}
   .net-row{grid-template-columns:1fr}
   .net-side{display:none}
   #net{height:230px}
@@ -547,6 +549,10 @@ a:focus-visible,.btn:focus-visible,.c-card:focus-visible,.net-btn:focus-visible,
 @media (max-width:420px){
   .chip{padding:6px 10px;font-size:11px;gap:6px}
   .chip .chip-text{display:none}
+  .badge{max-width:45%;padding:7px 8px;font-size:10px;line-height:1.35;white-space:normal}
+  .b1{left:0}
+  .b2{right:0}
+  .b4{bottom:16%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1471,7 +1477,7 @@ function initSpotlight(){
    ============================================================ */
 function initOrbit(){
   var cv = document.getElementById('orbit');
-  if (!cv || !DESKTOP) return;
+  if (!cv) return;
   var ctx = cv.getContext('2d');
   var W = 0, H = 0, R = 0, DPR = Math.min(window.devicePixelRatio || 1, 1);
   function size(){
