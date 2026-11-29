@@ -57,11 +57,11 @@ body.lock{overflow:hidden;height:100vh}
 }
 
 /* ============================================================
-   BOOT SEQUENCE (first visit only)
+   BOOT SEQUENCE
    ============================================================ */
 #loader{position:fixed;inset:0;z-index:100000;background:var(--void);display:grid;place-items:center;
-  transition:opacity .3s var(--ease),visibility .3s;overflow:hidden}
-#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+  transition:opacity .45s ease-in-out,visibility .45s linear;overflow:hidden}
+#loader.out{opacity:0;visibility:hidden}
 #rain{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
 .vig{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at center,rgba(4,6,11,.62) 0%,rgba(4,6,11,.28) 26%,
@@ -2555,7 +2555,7 @@ function start(){
 }
 
 /* ============================================================
-   BOOT SEQUENCE — short, and only on the first visit per session
+   BOOT SEQUENCE
    ============================================================ */
 function matrixRain(){
   var cv = document.getElementById('rain');
@@ -2596,15 +2596,12 @@ function boot(){
   if (booted) return; booted = true;
   var loader = document.getElementById('loader');
 
-  var seen = false;
-  try { seen = sessionStorage.getItem('ab_boot') === '1'; } catch(e){}
-  if (RM || seen){
+  if (RM){
     if (loader) loader.remove();
     document.body.classList.remove('lock');
     start();
     return;
   }
-  try { sessionStorage.setItem('ab_boot', '1'); } catch(e){}
 
   var stopRain = matrixRain();
   var fill = document.getElementById('ldFill');
@@ -2618,8 +2615,21 @@ function boot(){
     if (li < logs.length){ logs[li++].classList.add('on'); setTimeout(reveal, 60); }
   })();
 
-  var startedAt = Date.now(), duration = 1300, fadeDuration = 300;
+  var startedAt = Date.now(), duration = 1300, fadeDuration = 450;
   var progressDuration = duration - fadeDuration;
+  var finished = false, finishFallback;
+  function finish(){
+    if (finished) return;
+    finished = true;
+    clearTimeout(finishFallback);
+    document.body.classList.remove('lock');
+    start();
+    stopRain();
+    if (loader) loader.remove();
+  }
+  if (loader) loader.addEventListener('transitionend', function(e){
+    if (e.target === loader && e.propertyName === 'opacity') finish();
+  });
   var iv = setInterval(function(){
     var p = Math.min(100, (Date.now()-startedAt)/progressDuration*100);
     fill.style.width = p + '%';
@@ -2631,10 +2641,8 @@ function boot(){
     fill.style.width = '100%';
     pct.textContent = '100%';
     statusEl.textContent = STATUS[STATUS.length-1];
-    loader.classList.add('out');
-    document.body.classList.remove('lock');
-    start();
-    setTimeout(function(){ stopRain(); loader.remove(); }, 300);
+    if (loader) loader.classList.add('out');
+    finishFallback = setTimeout(finish, fadeDuration+100);
   }, duration - fadeDuration);
 }
 
