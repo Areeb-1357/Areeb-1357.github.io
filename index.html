@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -38,8 +38,8 @@
   --pink:var(--violet);
   --amber:var(--cyan);
 
-  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
-  --display:'Space Grotesk',system-ui,sans-serif;
+  --sans:'Manrope',system-ui,sans-serif;
+  --display:'Outfit',system-ui,sans-serif;
   --code:'Fira Code',ui-monospace,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -148,6 +148,71 @@ header,main,footer{position:relative;z-index:10}
 .chip{display:flex;align-items:center;gap:8px;font-family:var(--code);font-size:11px;color:var(--text-2);
   background:rgba(255,255,255,.03);padding:6px 13px;border:1px solid var(--line);border-radius:999px}
 .dot-g{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(52,211,153,.5)}
+.command-open{font:11px var(--code);color:var(--text-2);background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;transition:color .2s,border-color .2s}
+.command-open:hover{color:var(--cyan);border-color:var(--line-hot)}
+.command-palette{width:min(560px,calc(100vw - 32px));max-height:min(80vh,620px);margin:auto;padding:22px;
+  color:var(--text);background:rgba(8,13,22,.98);border:1px solid var(--line-hot);border-radius:12px;
+  box-shadow:0 24px 80px rgba(0,0,0,.65)}
+.command-palette::backdrop{background:rgba(2,4,8,.76);backdrop-filter:blur(4px)}
+.command-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.command-head h2{font:600 21px var(--display)}
+.command-head p,.command-label,.command-tip{font:11.5px var(--code);color:var(--text-3)}
+.command-head p{margin-top:4px}
+.command-close{font:18px var(--code);color:var(--text-2);background:transparent;border:1px solid var(--line);
+  border-radius:6px;padding:3px 9px;cursor:pointer}
+.command-search{width:100%;margin:8px 0 12px;padding:11px 12px;color:var(--text);font:13px var(--sans);
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:7px;outline:none}
+.command-search:focus{border-color:var(--cyan)}
+.command-list{display:grid;gap:5px;max-height:48vh;overflow:auto}
+.command-list a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;
+  color:var(--text-2);font:12px var(--code);text-decoration:none;border:1px solid transparent;border-radius:6px}
+.command-list a:hover,.command-list a:focus-visible{color:var(--cyan);background:rgba(56,189,248,.07);
+  border-color:rgba(56,189,248,.22);outline:none}
+.command-list a[hidden]{display:none}
+.command-tip{margin-top:12px}
+.bughunt{width:min(560px,calc(100vw - 24px));max-width:none;max-height:85vh;max-height:85dvh;margin:auto;padding:16px;
+  color:var(--text);background:var(--panel);border:1px solid var(--line-hot);border-radius:11px;
+  box-shadow:0 24px 80px rgba(0,0,0,.65);overflow:hidden}
+.bughunt[open]{display:flex;flex-direction:column}
+.bughunt::backdrop{background:rgba(2,4,8,.76);backdrop-filter:blur(4px)}
+.bughunt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bughunt-mark{font:10px var(--code);color:var(--cyan);letter-spacing:.5px}
+.bughunt-title{margin-top:4px;font:600 20px var(--display);color:var(--text)}
+.bughunt-close{flex:0 0 auto;font:18px var(--code);color:var(--text-2);background:transparent;
+  border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+.bughunt-status{display:flex;justify-content:space-between;gap:8px;flex:0 0 auto;padding:10px 0;
+  color:var(--text-3);font:10px var(--code);border-bottom:1px solid var(--line)}
+.bughunt-status span{white-space:nowrap}
+.bughunt-status b{color:var(--cyan);font-weight:500}
+.bughunt-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:7px;
+  color:var(--text-2);font:12px/1.7 var(--code)}
+.bughunt-line{white-space:pre-wrap;overflow-wrap:anywhere}
+.bughunt-line+.bughunt-line{margin-top:3px}
+.bughunt-system{color:var(--cyan)}
+.bughunt-ok{color:var(--green)}
+.bughunt-warn{color:var(--violet)}
+.bughunt-command-line{color:var(--text)}
+.bughunt-form{display:grid;gap:6px;flex:0 0 auto;padding-top:12px}
+.bughunt-label{font:10px var(--code);color:var(--text-3)}
+.bughunt-input{width:100%;min-width:0;padding:10px 11px;color:var(--text);font:16px var(--code);
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:6px;outline:none}
+.bughunt-input:focus{border-color:var(--cyan)}
+.bughunt-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:0 0 auto;padding-top:10px}
+.bughunt-command{min-width:0;padding:8px 5px;color:var(--text-2);font:11px var(--code);
+  background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.22);border-radius:6px;cursor:pointer}
+.bughunt-command:hover,.bughunt-command:focus-visible{color:var(--cyan);border-color:var(--cyan);
+  background:rgba(56,189,248,.1);outline:none}
+.bughunt-close:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+body.cursor-on .command-palette,body.cursor-on .bughunt{cursor:default}
+body.cursor-on .command-palette a,body.cursor-on .command-palette button,
+body.cursor-on .bughunt button{cursor:pointer}
+body.cursor-on .command-palette input,body.cursor-on .bughunt input{cursor:text}
+.command-open:focus-visible,.command-close:focus-visible,.project-filter:focus-visible,
+.project-search input:focus-visible,.copy-email:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px}
 
 /* ---------------- hero ---------------- */
 .hero{min-height:88vh;padding:128px 5vw 44px;display:grid;grid-template-columns:1.02fr .98fr;
@@ -164,8 +229,8 @@ header,main,footer{position:relative;z-index:10}
   animation:pulse 1.6s infinite alternate}
 @keyframes pulse{0%{opacity:.3;transform:scale(.85)}100%{opacity:1;transform:scale(1.15)}}
 .hero-tag{font-family:var(--code);color:var(--text-3);font-size:13.5px;margin-bottom:8px;display:block}
-.hero h1{font-family:var(--display);font-size:clamp(38px,4.8vw,58px);line-height:1.06;
-  letter-spacing:-1.6px;font-weight:700;color:var(--text);width:fit-content;margin-bottom:6px}
+.hero h1{font-family:var(--sans);font-size:clamp(38px,4.8vw,58px);line-height:1.06;
+  letter-spacing:-2px;font-weight:700;color:var(--text);width:fit-content;margin-bottom:6px}
 .hero h1 .ln{display:block}
 .name-rule{width:54px;height:2px;border-radius:2px;margin:12px 0 2px;
   background:linear-gradient(90deg,var(--cyan),var(--violet))}
@@ -317,10 +382,21 @@ header,main,footer{position:relative;z-index:10}
 .net-btn:hover{background:var(--cyan);color:#04060b}
 
 /* ---------------- path ---------------- */
-.path{margin-top:32px;display:grid;gap:12px}
+.path{margin-top:32px;padding-left:22px;display:grid;gap:12px;position:relative}
+.path::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:rgba(148,170,205,.16)}
+.path-progress{position:absolute;left:7px;top:8px;width:4px;height:0;border-radius:4px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet));transition:height .45s var(--ease);pointer-events:none}
 .step{display:grid;grid-template-columns:46px 1fr 118px;gap:18px;align-items:center;
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;
-  transition:border-color .25s,background .25s}
+  transition:border-color .25s,background .25s;position:relative}
+.step.path-step{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease),
+  border-color .25s,background .25s}
+.step.path-step.in{opacity:1;transform:none}
+.step.path-step::before{content:'';position:absolute;left:-19px;top:50%;width:10px;height:10px;
+  border:1px solid var(--cyan);border-radius:50%;background:var(--void);transform:translateY(-50%);
+  transition:background .25s,box-shadow .25s}
+.step.path-step.in::before{background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,.55)}
 .step:hover{border-color:var(--line-hot);background:var(--surface-hot)}
 .step .no{font-family:var(--code);font-size:12px;color:var(--text-3)}
 .step h4{font-family:var(--display);font-size:16px;margin-bottom:4px}
@@ -344,6 +420,18 @@ header,main,footer{position:relative;z-index:10}
 
 /* ---------------- projects ---------------- */
 .work-grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.project-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px}
+.project-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.project-filter{font:11px var(--code);color:var(--text-3);background:rgba(255,255,255,.025);
+  border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.project-filter:hover,.project-filter.active{color:var(--cyan);border-color:var(--line-hot);background:rgba(56,189,248,.07)}
+.project-search{display:flex;align-items:center;gap:8px;font:11px var(--code);color:var(--text-3)}
+.project-search input{width:min(270px,72vw);padding:9px 11px;color:var(--text);font:12px var(--sans);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:6px;outline:none}
+.project-search input:focus{border-color:var(--cyan)}
+.project-count{flex:1 0 100%;font:10.5px var(--code);color:var(--text-3)}
+.project-empty{margin-top:18px;color:var(--text-3);font:12px var(--code)}
+.project-empty[hidden],.proj[hidden]{display:none}
 .proj{position:relative;background:var(--surface);border:1px solid var(--line);padding:15px 16px;
   border-radius:9px;display:flex;flex-direction:column;transition:border-color .25s,background .25s;overflow:hidden}
 .proj::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
@@ -388,6 +476,16 @@ header,main,footer{position:relative;z-index:10}
 .c-note{font-family:var(--code);font-size:12px;color:var(--text-2);margin:6px 0 22px;line-height:1.6}
 .c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .c-card{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--text)}
+.contact-email-card,.contact-email-card>div:first-child{min-width:0}
+.email-address{color:inherit;text-decoration:none}
+.email-address strong{overflow-wrap:anywhere}
+.email-address:hover strong{color:var(--text)}
+.email-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.copy-email{font:10.5px var(--code);color:var(--cyan);background:rgba(56,189,248,.06);
+  border:1px solid rgba(56,189,248,.24);border-radius:5px;padding:6px 8px;cursor:pointer;
+  transition:color .2s,background .2s,border-color .2s}
+.copy-email:hover{background:rgba(56,189,248,.14);border-color:var(--cyan)}
+.copy-status{display:block;min-height:1.4em;margin-top:5px;color:var(--green);font:10px var(--code)}
 .c-card small{font-family:var(--code);color:var(--text-3);font-size:11px;display:block;margin-bottom:5px}
 .c-card strong{font-family:var(--code);color:var(--cyan);font-size:13.5px;font-weight:500}
 .c-card .ar{font-family:var(--code);font-size:16px;color:var(--text-3);transition:transform .2s,color .2s}
@@ -425,6 +523,7 @@ a:focus-visible,.btn:focus-visible,.c-card:focus-visible,.net-btn:focus-visible,
   .c-dot,.c-ring{display:none}
   .back-top{right:16px;bottom:16px}
   .nav ul{display:none}
+  .command-open{margin-left:auto}
   .hero{grid-template-columns:1fr;padding-top:138px;min-height:auto}
   .hero-r{display:none}
   .hero h1{margin-top:8px}
@@ -441,6 +540,9 @@ a:focus-visible,.btn:focus-visible,.c-card:focus-visible,.net-btn:focus-visible,
   footer{flex-direction:column;text-align:center}
   .profile-body{flex-direction:column;align-items:flex-start}
   .easter-hint{display:block;margin:8px 0 0}
+  .project-search{width:100%;justify-content:space-between}
+  .project-search input{flex:1;min-width:0}
+  .contact-email-card .email-address strong{font-size:11.5px}
 }
 @media (max-width:420px){
   .chip{padding:6px 10px;font-size:11px;gap:6px}
@@ -452,6 +554,8 @@ a:focus-visible,.btn:focus-visible,.c-card:focus-visible,.net-btn:focus-visible,
   .c-dot,.c-ring,#field,#spark,#orbit{display:none}
   .pill i,.cur,.ticker-in,.avatar svg{animation:none!important}
   .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .step.path-step{opacity:1!important;transform:none!important;transition:none!important}
+  .path-progress{transition:none!important}
   .back-top{transition:none}
 }
 
@@ -533,6 +637,15 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
     <div class="ld-log" id="ldLog">
       <div>&gt; booting kernel <b>[ok]</b></div>
       <div>&gt; mounting filesystem <b>[ok]</b></div>
+      <div>&gt; systemd: starting user services <b>[ok]</b></div>
+      <div>&gt; fsck -n /var/www <b>[clean]</b></div>
+      <div>&gt; checking modules <b>[ok]</b></div>
+      <div>&gt; modprobe ui_modules <b>[ok]</b></div>
+      <div>&gt; ip link set eth0 up <b>[ok]</b></div>
+      <div>&gt; systemctl start portfolio.service <b>[ok]</b></div>
+      <div>&gt; preparing interface <b>[ok]</b></div>
+      <div>&gt; initializing interactions <b>[ok]</b></div>
+      <div>&gt; exec /usr/bin/portfolio <b>[ready]</b></div>
       <div>&gt; loading portfolio <b>[ready]</b></div>
     </div>
   </div>
@@ -562,8 +675,66 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
     <li><a class="lk" href="#work">projects</a></li>
     <li><a class="lk" href="#contact">contact</a></li>
   </ul></nav>
+  <button class="command-open" id="commandOpen" type="button" aria-haspopup="dialog"
+    aria-controls="commandPalette" aria-keyshortcuts="Control+K Meta+K">Ctrl K</button>
   <div class="chip"><span class="dot-g"></span><span class="chip-text">learning &amp; building</span></div>
 </header>
+
+<dialog class="command-palette" id="commandPalette" aria-labelledby="commandTitle" aria-describedby="commandDescription">
+  <div class="command-head">
+    <div>
+      <h2 id="commandTitle">Quick navigation</h2>
+      <p id="commandDescription">Jump to a section or open a project.</p>
+    </div>
+    <button class="command-close" id="commandClose" type="button" aria-label="Close command palette">×</button>
+  </div>
+  <label class="command-label" for="commandSearch">Search commands</label>
+  <input class="command-search" id="commandSearch" type="search" autocomplete="off" placeholder="Type a section or project">
+  <div class="command-list" id="commandList">
+    <a href="#top">Home <span>section</span></a>
+    <a href="#about">About <span>section</span></a>
+    <a href="#stack">Stack <span>section</span></a>
+    <a href="#lab">Neural lab <span>section</span></a>
+    <a href="#path">Learning path <span>section</span></a>
+    <a href="#games">Games <span>section</span></a>
+    <a href="#work">Projects <span>section</span></a>
+    <a href="#contact">Contact <span>section</span></a>
+    <a href="#escape-localhost" id="gameCommand">Terminal game: Escape Localhost <span>secret</span></a>
+    <a href="https://neon-drift-ten.vercel.app/" target="_blank" rel="noopener">Play Neon Drift <span>project</span></a>
+    <a href="https://github.com/Areeb-1357/hindsight-deal-command-center" target="_blank" rel="noopener">Deal Command Center code <span>project</span></a>
+  </div>
+  <p class="command-tip">↑ ↓ move · Enter open · Esc close · Ctrl/Cmd K open</p>
+</dialog>
+
+<dialog class="bughunt" id="bughuntDialog" aria-labelledby="bughuntTitle">
+  <div class="bughunt-head">
+    <div>
+      <span class="bughunt-mark">localhost // emergency console</span>
+      <h2 class="bughunt-title" id="bughuntTitle">Escape Localhost</h2>
+    </div>
+    <button class="bughunt-close" id="bughuntClose" type="button" aria-label="Close Escape Localhost">×</button>
+  </div>
+  <div class="bughunt-status" id="bughuntStatus" role="status">
+    <span>time <b id="bughuntTime">02:50</b></span>
+    <span>coffee <b id="bughuntCoffee">60</b></span>
+    <span>bugs <b id="bughuntBugs">10</b></span>
+    <span>cups <b id="bughuntCups">0</b></span>
+  </div>
+  <div class="bughunt-log" id="bughuntLog" role="log" aria-live="polite" aria-relevant="additions text"></div>
+  <form class="bughunt-form" id="bughuntForm">
+    <label class="bughunt-label" for="bughuntInput">Terminal command</label>
+    <input class="bughunt-input" id="bughuntInput" type="text" autocomplete="off"
+      autocapitalize="off" spellcheck="false" aria-label="Terminal command">
+  </form>
+  <div class="bughunt-actions" role="group" aria-label="Quick commands">
+    <button class="bughunt-command" type="button" data-bughunt-command="debug">debug</button>
+    <button class="bughunt-command" type="button" data-bughunt-command="copypaste">copypaste</button>
+    <button class="bughunt-command" type="button" data-bughunt-command="duck">duck</button>
+    <button class="bughunt-command" type="button" data-bughunt-command="coffee">coffee</button>
+    <button class="bughunt-command" type="button" data-bughunt-command="deploy">deploy</button>
+    <button class="bughunt-command" type="button" data-bughunt-command="restart">restart</button>
+  </div>
+</dialog>
 
 <main>
   <section id="top" class="hero">
@@ -757,6 +928,7 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
     <p class="sec-sub">Year one, in order. Each step had to actually work before the next one started.</p>
 
     <div class="path">
+      <span class="path-progress" id="pathProgress" aria-hidden="true"></span>
       <div class="step">
         <span class="no">01</span>
         <div>
@@ -894,8 +1066,23 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
     <h2 class="sec-title">Projects</h2>
     <p class="sec-sub">One agent that actually remembers things, and a shelf of small builds I made to learn the fundamentals.</p>
 
+    <div class="project-controls">
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="project-filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+        <button class="project-filter" type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button class="project-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="project-filter" type="button" data-filter="progress" aria-pressed="false">In progress</button>
+      </div>
+      <label class="project-search">search
+        <input id="projectSearch" type="search" placeholder="Projects..." autocomplete="off">
+      </label>
+      <p class="project-count" id="projectCount" aria-live="polite">Showing 5 projects</p>
+    </div>
+    <p class="project-empty" id="projectEmpty" hidden>No projects match that search.</p>
+
     <div class="work-grid">
-      <div class="proj feat agent">
+      <div class="proj feat agent" data-category="ai">
         <div class="feat-l">
           <span class="kind">flagship · ai agent</span>
           <h3>Deal Command Center</h3>
@@ -950,7 +1137,7 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
     <div class="sub-head">mini projects</div>
 
     <div class="work-grid">
-      <div class="proj">
+      <div class="proj" data-category="python">
         <figure class="shot"><img src="assets/expense-tracker.png" alt="Expense Tracker screenshot" loading="lazy" onerror="this.closest('.shot').remove()"></figure>
         <span class="kind">shipped</span>
         <h3>Expense Tracker</h3>
@@ -965,7 +1152,7 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
         </div>
       </div>
 
-      <div class="proj">
+      <div class="proj" data-category="web">
         <figure class="shot"><img src="assets/scientific-calculator.png" alt="Scientific Calculator screenshot" loading="lazy" onerror="this.closest('.shot').remove()"></figure>
         <span class="kind">shipped</span>
         <h3>Scientific Calculator</h3>
@@ -979,7 +1166,7 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
         </div>
       </div>
 
-      <div class="proj">
+      <div class="proj" data-category="web">
         <figure class="shot"><img src="assets/quiz-quest.png" alt="Quiz Quest screenshot" loading="lazy" onerror="this.closest('.shot').remove()"></figure>
         <span class="kind">shipped</span>
         <h3>Quiz Quest</h3>
@@ -993,7 +1180,7 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
         </div>
       </div>
 
-      <div class="proj">
+      <div class="proj" data-category="progress">
         <span class="kind">in progress</span>
         <h3>Project #4 — still cooking</h3>
         <p>Not deployed yet, still breaking things on localhost. Absorbing concepts, making bugs, fixing bugs. Real projects are being assembled right now.</p>
@@ -1011,10 +1198,17 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
     <div class="c-head">let's build something</div>
     <p class="c-note">Always up for learning, experimenting, collaborating, or just talking about cool tech.</p>
     <div class="c-grid">
-      <a href="mailto:areebbasheer17@gmail.com" class="card c-card">
-        <div><small>email</small><strong>areebbasheer17@gmail.com</strong></div>
-        <span class="ar">↗</span>
-      </a>
+      <div class="card c-card contact-email-card">
+        <div>
+          <small>email</small>
+          <a class="email-address" href="mailto:areebbasheer17@gmail.com"><strong>areebbasheer17@gmail.com</strong></a>
+          <span class="copy-status" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </div>
+        <div class="email-actions">
+          <button class="copy-email" id="copyEmail" type="button">copy</button>
+          <a class="ar" href="mailto:areebbasheer17@gmail.com" aria-label="Email Areeb">↗</a>
+        </div>
+      </div>
       <a href="https://github.com/Areeb-1357" target="_blank" rel="noopener" class="card c-card">
         <div><small>github</small><strong>github.com/Areeb-1357</strong></div>
         <span class="ar">↗</span>
@@ -1040,6 +1234,7 @@ html[data-theme="flip"] .badge,html[data-theme="flip"] .orb,html[data-theme="fli
 
 var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var DESKTOP = window.matchMedia('(min-width: 901px)').matches;
+var openEscapeLocalhost = null;
 
 /* ============================================================
    ONE animation loop for the entire page
@@ -1092,6 +1287,7 @@ function initField(){
     }
     ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke();
   }
+  var near = [], far = [];
   addJob(function(now, dt){
     acc += dt; if (acc < 42) return;
     var frameDt = acc; acc = 0;
@@ -1102,7 +1298,7 @@ function initField(){
       if (p.x < 0 || p.x > W) p.vx = -p.vx;
       if (p.y < 0 || p.y > H) p.vy = -p.vy;
     }
-    var near = [], far = [];
+    near.length = 0; far.length = 0;
     for (var a = 0; a < N; a++) for (var b = a+1; b < N; b++){
       var dx = pts[a].x-pts[b].x, dy = pts[a].y-pts[b].y, d2 = dx*dx+dy*dy;
       if (d2 < MAXD2) (d2 < MAXD2*.35 ? near : far).push(a, b);
@@ -1177,37 +1373,41 @@ function initCursor(){
 }
 
 /* ============================================================
-   DRAG (hero badges only) + SPRING BACK
+   DRAGGABLE CARDS + SPRING BACK
    ============================================================ */
 var live = new Set(), LIM = 165;
 function rubber(v){
   var a = Math.abs(v);
   return a <= LIM ? v : (v < 0 ? -1 : 1) * (LIM + (a-LIM)*.22);
 }
-function springJob(){
+function applyDraggableTransform(el, s){
+  var rot = s.x*.018; if (rot > 4) rot = 4; if (rot < -4) rot = -4;
+  el.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+}
+function springJob(now, dt){
+  if (!live.size) return;
+  var step = Math.min(dt/(1000/30), 3);
   live.forEach(function(el){
     var s = el._s;
-    if (s.drag){
-      s.x += (s.tx-s.x)*.38; s.y += (s.ty-s.y)*.38; s.vx = 0; s.vy = 0;
-    } else {
-      s.vx += (0-s.x)*.135; s.vx *= .80; s.x += s.vx;
-      s.vy += (0-s.y)*.135; s.vy *= .80; s.y += s.vy;
-      if (Math.abs(s.x)<.2 && Math.abs(s.vx)<.2 && Math.abs(s.y)<.2 && Math.abs(s.vy)<.2){
-        s.x = s.y = s.vx = s.vy = 0;
-        el.style.transform = ''; el.style.willChange = '';
-        live.delete(el); return;
-      }
+    if (s.drag) return;
+    s.vx += (0-s.x)*.135*step; s.vx *= Math.pow(.80, step); s.x += s.vx*step;
+    s.vy += (0-s.y)*.135*step; s.vy *= Math.pow(.80, step); s.y += s.vy*step;
+    if (Math.abs(s.x)<.2 && Math.abs(s.vx)<.2 && Math.abs(s.y)<.2 && Math.abs(s.vy)<.2){
+      s.x = s.y = s.vx = s.vy = 0;
+      el.style.transform = ''; el.style.willChange = '';
+      live.delete(el); return;
     }
-    var rot = s.x*.018; if (rot > 4) rot = 4; if (rot < -4) rot = -4;
-    el.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+    applyDraggableTransform(el, s);
   });
 }
+addSmoothJob(springJob);
 function makeDraggable(el){
   el.classList.add('draggable');
   el._s = { x:0, y:0, vx:0, vy:0, tx:0, ty:0, drag:false, moved:0, block:false };
   el.addEventListener('pointerdown', function(e){
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    if (e.target.closest && e.target.closest('a,button')) return;
+    if (e.isPrimary === false || e.button !== 0) return;
+    var link = e.target.closest && e.target.closest('a');
+    if ((e.target.closest && e.target.closest('button,summary,input,textarea,select')) || (link && link !== el)) return;
     e.stopPropagation();
     var s = el._s;
     s.drag = true; s.moved = 0;
@@ -1226,10 +1426,14 @@ function makeDraggable(el){
     s.px = e.clientX; s.py = e.clientY;
     s.tx = rubber(e.clientX - s.ox);
     s.ty = rubber(e.clientY - s.oy);
+    s.x = s.tx; s.y = s.ty; s.vx = 0; s.vy = 0;
+    applyDraggableTransform(el, s);
   });
   function release(){
     var s = el._s; if (!s.drag) return;
     s.drag = false;
+    s.x = s.tx; s.y = s.ty; s.vx = 0; s.vy = 0;
+    applyDraggableTransform(el, s);
     el.classList.remove('dragging');
     if (cRing) cRing.classList.remove('grab');
     if (s.moved > 6){ s.block = true; setTimeout(function(){ s.block = false; }, 60); }
@@ -1684,6 +1888,472 @@ function initTicker(){
   el.innerHTML = html + html;
 }
 
+function initProjectFilters(){
+  var projects = document.querySelectorAll('#work .proj');
+  var filters = document.querySelectorAll('.project-filter');
+  var search = document.getElementById('projectSearch');
+  var count = document.getElementById('projectCount');
+  var empty = document.getElementById('projectEmpty');
+  if (!projects.length || !filters.length || !search || !count || !empty) return;
+
+  var category = 'all';
+  function update(){
+    var query = search.value.trim().toLowerCase(), visible = 0;
+    projects.forEach(function(project){
+      var matches = (category === 'all' || project.getAttribute('data-category') === category)
+        && project.textContent.toLowerCase().indexOf(query) !== -1;
+      project.hidden = !matches;
+      if (matches) visible++;
+    });
+    count.textContent = 'Showing ' + visible + (visible === 1 ? ' project' : ' projects');
+    empty.hidden = visible !== 0;
+  }
+
+  filters.forEach(function(button){
+    button.addEventListener('click', function(){
+      category = button.getAttribute('data-filter');
+      filters.forEach(function(filter){
+        var selected = filter === button;
+        filter.classList.toggle('active', selected);
+        filter.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      update();
+    });
+  });
+  search.addEventListener('input', update);
+  update();
+}
+
+function initCommandPalette(){
+  var opener = document.getElementById('commandOpen');
+  var palette = document.getElementById('commandPalette');
+  var gameDialog = document.getElementById('bughuntDialog');
+  var closeButton = document.getElementById('commandClose');
+  var search = document.getElementById('commandSearch');
+  var list = document.getElementById('commandList');
+  if (!opener || !palette || !closeButton || !search || !list) return;
+
+  var items = Array.prototype.slice.call(list.querySelectorAll('a')), navigating = false;
+  function visibleItems(){
+    return items.filter(function(item){ return !item.hidden; });
+  }
+  function filterItems(){
+    var query = search.value.trim().toLowerCase();
+    items.forEach(function(item){
+      item.hidden = item.textContent.toLowerCase().indexOf(query) === -1;
+    });
+  }
+  function openPalette(){
+    if (!palette.open) palette.showModal();
+    search.focus();
+  }
+
+  opener.addEventListener('click', function(){
+    search.value = '';
+    filterItems();
+    openPalette();
+  });
+  closeButton.addEventListener('click', function(){ palette.close(); });
+  search.addEventListener('input', filterItems);
+  search.addEventListener('keydown', function(e){
+    var visible = visibleItems();
+    if (e.key === 'ArrowDown' && visible.length){
+      e.preventDefault(); visible[0].focus();
+    } else if (e.key === 'ArrowUp' && visible.length){
+      e.preventDefault(); visible[visible.length-1].focus();
+    } else if (e.key === 'Enter' && visible.length){
+      e.preventDefault(); visible[0].click();
+    }
+  });
+  list.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var visible = visibleItems(), current = e.target.closest('a');
+    var index = visible.indexOf(current);
+    if (!visible.length || index === -1) return;
+    e.preventDefault();
+    index = (index + (e.key === 'ArrowDown' ? 1 : visible.length-1)) % visible.length;
+    visible[index].focus();
+  });
+  list.addEventListener('click', function(e){
+    var link = e.target.closest('a');
+    if (!link) return;
+    if (link.id === 'gameCommand'){
+      e.preventDefault();
+      navigating = true;
+      palette.close();
+      if (openEscapeLocalhost) openEscapeLocalhost();
+      return;
+    }
+    navigating = true;
+    palette.close();
+  });
+  palette.addEventListener('close', function(){
+    search.value = '';
+    filterItems();
+    if (!navigating) opener.focus();
+    navigating = false;
+  });
+  document.addEventListener('keydown', function(e){
+    var target = e.target, key = e.key && e.key.toLowerCase();
+    if (key === 'escape' && palette.open){
+      e.preventDefault();
+      palette.close();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && key === 'k' && gameDialog && gameDialog.open){
+      e.preventDefault();
+      return;
+    }
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || key !== 'k') return;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    e.preventDefault();
+    if (palette.open) palette.close();
+    else {
+      search.value = '';
+      filterItems();
+      openPalette();
+    }
+  });
+}
+
+function initEscapeLocalhost(){
+  var dialog = document.getElementById('bughuntDialog');
+  var opener = document.getElementById('commandOpen');
+  var closeButton = document.getElementById('bughuntClose');
+  var form = document.getElementById('bughuntForm');
+  var input = document.getElementById('bughuntInput');
+  var log = document.getElementById('bughuntLog');
+  var timeEl = document.getElementById('bughuntTime');
+  var coffeeEl = document.getElementById('bughuntCoffee');
+  var bugsEl = document.getElementById('bughuntBugs');
+  var cupsEl = document.getElementById('bughuntCups');
+  var buttons = dialog ? dialog.querySelectorAll('.bughunt-command') : [];
+  if (!dialog || !opener || !closeButton || !form || !input || !log
+      || !timeEl || !coffeeEl || !bugsEl || !cupsEl) return;
+
+  var game = null;
+  function clock(){
+    var hours = Math.floor(game.minute/60), minutes = game.minute%60;
+    return (hours < 10 ? '0' : '') + hours + ':' + (minutes < 10 ? '0' : '') + minutes;
+  }
+  function updateStatus(){
+    timeEl.textContent = clock();
+    coffeeEl.textContent = game.coffee;
+    bugsEl.textContent = game.bugs;
+    cupsEl.textContent = game.cups;
+  }
+  function write(text, kind){
+    var line = document.createElement('div');
+    line.className = 'bughunt-line' + (kind ? ' bughunt-' + kind : '');
+    line.textContent = text;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+  }
+  function pick(messages){
+    return messages[Math.floor(Math.random()*messages.length)];
+  }
+  function resetGame(){
+    game = { minute:170, coffee:60, bugs:10, cups:0, finished:'' };
+    input.value = '';
+    log.textContent = '';
+    updateStatus();
+    write('project #4 is still on localhost.', 'system');
+    write('the deadline is 03:00. current time: 02:50.', 'system');
+    write('ten bugs, one dev, and absolutely no staging environment.', 'warn');
+    write('type help to see what this terminal accepts.', 'system');
+  }
+  function spendMinute(){
+    game.minute++;
+    updateStatus();
+    if (game.minute >= 180){
+      if (game.bugs > 0){
+        game.finished = 'lost';
+        write('03:00. the deadline won. it still works on localhost.', 'warn');
+        write(pick([
+          'the demo is now a very convincing screenshot.',
+          'future-you has been added to the incident channel.',
+          'the bug count is up; the confidence is down.'
+        ]), 'warn');
+      } else {
+        write('03:00. zero bugs, somehow. type deploy to ship it.', 'ok');
+      }
+    } else if (game.bugs === 0){
+      write('zero bugs. type deploy when you are ready to ship.', 'ok');
+    }
+  }
+  function refusal(){
+    write(pick([
+      'not enough coffee. the debugger refuses to run on optimism.',
+      'coffee budget too low; even the bugs are judging this plan.',
+      'no caffeine, no debugging. the terminal has boundaries.'
+    ]), 'warn');
+  }
+  function status(){
+    write('status: ' + clock() + ' · coffee ' + game.coffee + ' · bugs ' + game.bugs
+      + ' · cups ' + game.cups + (game.finished ? ' · ' + game.finished : ''), 'system');
+  }
+  function runCommand(raw){
+    var typed = raw.trim();
+    if (!typed) return;
+    var command = typed.toLowerCase();
+    if (command === 'rubberduck') command = 'duck';
+    write('$ ' + typed, 'command-line');
+
+    if (command === 'restart'){ resetGame(); return; }
+    if (command === 'help'){
+      if (game.finished){
+        write('session ended: restart · help · clear · exit', 'system');
+      } else {
+        write('actions: debug · copypaste · duck/rubberduck · coffee · deploy', 'system');
+        write('free: help · status · clear · restart · exit', 'system');
+      }
+      return;
+    }
+    if (command === 'clear'){ log.textContent = ''; log.scrollTop = 0; return; }
+    if (command === 'exit'){ dialog.close(); return; }
+
+    if (game.finished){
+      write('this session is read-only now. restart if you want another attempt.', 'warn');
+      return;
+    }
+    if (command === 'status'){ status(); return; }
+    if (command === 'sudo'){ write('permission denied: confidence is not installed.', 'warn'); return; }
+    if (command === 'ls'){ write('one directory: project-04. it is mostly TODOs.', 'system'); return; }
+    if (command === 'whoami'){ write('a student negotiating with CSS at 02:50.', 'system'); return; }
+    if (command === 'vim'){ write('you are in vim. escape is a lifestyle.', 'warn'); return; }
+    if (command === 'rm -rf /'){ write('nice try. localhost has backups and boundaries.', 'warn'); return; }
+    if (command === 'git push --force'){ write('force push denied: future-you has rights.', 'warn'); return; }
+
+    if (game.minute >= 180 && command !== 'deploy'){
+      write('it is 03:00. the bugs are gone; type deploy to finish.', 'ok');
+      return;
+    }
+    if (command === 'debug'){
+      if (game.coffee < 20){ refusal(); return; }
+      game.coffee -= 20;
+      var debugFixes = Math.min(game.bugs, Math.random() < .5 ? 2 : 1);
+      game.bugs = Math.max(0, game.bugs-debugFixes);
+      updateStatus();
+      write('debug removed ' + debugFixes + ' bug' + (debugFixes === 1 ? '' : 's') + '. '
+        + pick(debugFixes === 0 ? [
+          'nothing left to debug. this is an unfamiliar feeling.',
+          'the bug queue is empty; check whether the server is still on.',
+          'no bugs found. the debugger has requested a second opinion.'
+        ] : debugFixes === 1 ? [
+          'one bug quietly resigned.',
+          'a bug folded; no exit interview.',
+          'one bug left and cited the documentation.'
+        ] : [
+          'two bugs down. both blamed the same commit.',
+          'two bugs fixed; one was mostly vibes.',
+          'two bugs gone. the diff looks suspiciously small.'
+        ]), 'ok');
+      spendMinute();
+      return;
+    }
+    if (command === 'copypaste'){
+      if (game.coffee < 10){ refusal(); return; }
+      game.coffee -= 10;
+      if (Math.random() < .55){
+        var copyFixes = Math.min(game.bugs, 3), copyMessages;
+        game.bugs = Math.max(0, game.bugs-copyFixes);
+        if (copyFixes === 0){
+          copyMessages = [
+            'you copied a fix for a bug that had already left.',
+            'the paste buffer is ready; the bug queue is empty.',
+            'no bugs left to fix. a rare clipboard win.'
+          ];
+        } else if (copyFixes === 1){
+          copyMessages = [
+            'the last bug is now a paragraph in the commit message.',
+            'one bug gone; the paste buffer wants no credit.',
+            'the copied fix worked. citations can wait.'
+          ];
+        } else if (copyFixes === 2){
+          copyMessages = [
+            'two bugs gone. nobody ask about the snippet.',
+            'the copy buffer has earned a short break.',
+            'two fewer bugs; attribution is still pending.'
+          ];
+        } else {
+          copyMessages = [
+            'the answer was old enough to have its own bugs.',
+            'three bugs gone. the source code remains a mystery.',
+            'it compiled. nobody ask why.'
+          ];
+        }
+        write('copypaste worked; ' + copyFixes + ' bug' + (copyFixes === 1 ? '' : 's')
+          + ' removed. ' + pick(copyMessages), 'ok');
+      } else {
+        game.bugs++;
+        write('copypaste added a bug. ' + pick([
+          'copied an answer from 2012. it brought friends.',
+          'the snippet worked in a different timezone.',
+          'the Stack Overflow answer has entered its villain era.'
+        ]), 'warn');
+      }
+      updateStatus();
+      spendMinute();
+      return;
+    }
+    if (command === 'duck'){
+      if (Math.random() < .4){
+        var duckFixes = Math.min(game.bugs, 1);
+        game.bugs = Math.max(0, game.bugs-duckFixes);
+        write(duckFixes ? 'rubber duck found a bug. ' + pick([
+            'it listened without interrupting. unlike the linter.',
+            'the duck asked one question; the bug confessed.',
+            'rubber duck debugging: still cheaper than therapy.'
+          ]) : 'the duck found no bugs. ' + pick([
+            'it listened anyway; excellent bedside manner.',
+            'the duck has been promoted to morale support.',
+            'a quiet terminal. suspicious, but lovely.'
+          ]), 'ok');
+      } else {
+        write('the duck blinked. ' + pick([
+          'it is a duck, not a senior engineer.',
+          'the bug has declined to speak with counsel.',
+          'the duck is supportive but not technically qualified.'
+        ]), 'system');
+      }
+      spendMinute();
+      return;
+    }
+    if (command === 'coffee'){
+      game.cups++;
+      game.coffee = Math.min(100, game.coffee+40);
+      if (game.cups >= 3){
+        game.bugs++;
+        write('coffee up. jitters added 1 bug. ' + pick([
+          'your hands are typing in two branches at once.',
+          'the cursor is blinking faster out of concern.',
+          'caffeine found a new edge case: you.'
+        ]), 'warn');
+      } else {
+        write('coffee up. ' + pick([
+          'the mug is doing most of the project management.',
+          'a little focus, served in a suspiciously large cup.',
+          'caffeine acquired. confidence temporarily restored.'
+        ]), 'ok');
+      }
+      updateStatus();
+      spendMinute();
+      return;
+    }
+    if (command === 'deploy'){
+      if (game.bugs > 0){
+        game.bugs++;
+        updateStatus();
+        write('deploy failed; 1 bug joined the release. ' + pick([
+          'production said "absolutely not".',
+          'the deploy button has filed a complaint.',
+          'the release notes now include "surprise bug".'
+        ]), 'warn');
+        spendMinute();
+        return;
+      }
+      game.finished = 'won';
+      var left = Math.max(0, 180-game.minute), rank, celebration;
+      if (left >= 3){
+        rank = 'suspiciously senior';
+        celebration = [
+          'you shipped before the panic became a process.',
+          'someone check the calendar; this is unusually responsible.',
+          'a clean deploy. your mentor is briefly suspicious.'
+        ];
+      } else if (left > 0){
+        rank = 'shipped it';
+        celebration = [
+          'barely dramatic enough to count as a launch.',
+          'the deadline blinked first.',
+          'one minute left. absolutely planned.'
+        ];
+      } else {
+        rank = 'shipped at 3 AM, no witnesses';
+        celebration = [
+          'the commit message is just "finally".',
+          'sunrise can wait; the localhost server cannot.',
+          'nobody saw the deploy. that is between you and Git.'
+        ];
+      }
+      updateStatus();
+      write('deploy successful. rank: ' + rank + '. ' + pick(celebration), 'ok');
+      return;
+    }
+    write('command not found: ' + typed + '. try help; the terminal is not psychic.', 'warn');
+  }
+
+  closeButton.addEventListener('click', function(){ dialog.close(); });
+  dialog.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    dialog.close();
+  });
+  dialog.addEventListener('close', function(){ opener.focus(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var command = input.value;
+    input.value = '';
+    runCommand(command);
+  });
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      input.value = '';
+      runCommand(button.getAttribute('data-bughunt-command'));
+    });
+  });
+  openEscapeLocalhost = function(){
+    resetGame();
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+  };
+}
+
+function initCopyEmail(){
+  var button = document.getElementById('copyEmail');
+  var status = document.getElementById('copyEmailStatus');
+  if (!button || !status) return;
+  var email = 'areebbasheer17@gmail.com';
+  button.addEventListener('click', function(){
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function'){
+      status.textContent = 'Clipboard unavailable here. Select and copy the address.';
+      return;
+    }
+    navigator.clipboard.writeText(email).then(function(){
+      status.textContent = 'Email copied to clipboard.';
+    }, function(){
+      status.textContent = 'Copy failed. Select and copy the address.';
+    });
+  });
+}
+
+function initPathMotion(){
+  var path = document.querySelector('.path');
+  if (!path) return;
+  var steps = path.querySelectorAll('.step');
+  var progress = document.getElementById('pathProgress');
+  if (!steps.length || !progress) return;
+
+  steps.forEach(function(step){ step.classList.add('path-step'); });
+  if (RM || !('IntersectionObserver' in window)){
+    steps.forEach(function(step){ step.classList.add('in'); });
+    progress.style.height = '100%';
+    return;
+  }
+
+  var reached = 0;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+      reached = Math.max(reached, Array.prototype.indexOf.call(steps, entry.target)+1);
+    });
+    progress.style.height = (reached/steps.length*100) + '%';
+  }, { threshold:.12, rootMargin:'0px 0px -15% 0px' });
+  steps.forEach(function(step){ io.observe(step); });
+}
+
 function initNavigation(){
   var progress = document.getElementById('scrollProgress');
   var backTop = document.getElementById('backTop');
@@ -1691,24 +2361,29 @@ function initNavigation(){
   var sections = links.map(function(link){
     return document.querySelector(link.getAttribute('href'));
   }).filter(Boolean);
-  var queued = false;
+  var queued = false, activeId = null, backTopVisible = false;
 
   function update(){
     var y = window.pageYOffset || document.documentElement.scrollTop;
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, y/max)) : 0) + ')';
-    if (backTop) backTop.classList.toggle('visible', y > 420);
-
     var marker = Math.min(window.innerHeight*.35, 220), active = null;
     sections.forEach(function(section){
       if (section.getBoundingClientRect().top <= marker) active = section.id;
     });
-    links.forEach(function(link){
-      var selected = active && link.getAttribute('href') === '#' + active;
-      link.classList.toggle('active', !!selected);
-      if (selected) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, y/max)) : 0) + ')';
+    if (backTop && backTopVisible !== (y > 420)){
+      backTopVisible = y > 420;
+      backTop.classList.toggle('visible', backTopVisible);
+    }
+    if (active !== activeId){
+      activeId = active;
+      links.forEach(function(link){
+        var selected = active && link.getAttribute('href') === '#' + active;
+        link.classList.toggle('active', !!selected);
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     queued = false;
   }
 
@@ -1762,6 +2437,9 @@ function initReveal(){
       if (!x.isIntersecting) return;
       x.target.classList.add('on');
       activate(x.target);
+      if (!RM) x.target.querySelectorAll('.sec-title').forEach(function(heading){
+        scramble(heading, heading.textContent.trim(), 900);
+      });
       io.unobserve(x.target);
     });
   }, { threshold:.1, rootMargin:'0px 0px -50px 0px' });
@@ -1826,6 +2504,11 @@ function scramble(el, text, ms){
    ============================================================ */
 function start(){
   initTicker();
+  initProjectFilters();
+  initEscapeLocalhost();
+  initCommandPalette();
+  initCopyEmail();
+  initPathMotion();
   initNavigation();
   initReveal();
   initTerminal();
@@ -1843,10 +2526,8 @@ function start(){
   initOrbit();
   initNet();
   initSpotlight();
-  addJob(springJob);
 
-  /* only the hero badges are draggable */
-  if (DESKTOP) document.querySelectorAll('.badge').forEach(makeDraggable);
+  document.querySelectorAll('.badge,.card,.proj,.step,.profile,.term,.next,.ctl').forEach(makeDraggable);
 
   document.querySelectorAll('#heroName .ln').forEach(function(el, i){
     setTimeout(function(){ scramble(el, el.getAttribute('data-text'), 620); }, i*160);
@@ -1931,22 +2612,24 @@ function boot(){
     if (li < logs.length){ logs[li++].classList.add('on'); setTimeout(reveal, 60); }
   })();
 
-  var p = 0;
+  var startedAt = Date.now(), duration = 1300, fadeDuration = 300;
+  var progressDuration = duration - fadeDuration;
   var iv = setInterval(function(){
-    p += Math.random()*10 + 24;
-    if (p >= 100){
-      p = 100; clearInterval(iv);
-      setTimeout(function(){
-        loader.classList.add('out');
-        document.body.classList.remove('lock');
-        start();
-        setTimeout(function(){ stopRain(); loader.remove(); }, 300);
-      }, 120);
-    }
+    var p = Math.min(100, (Date.now()-startedAt)/progressDuration*100);
     fill.style.width = p + '%';
     pct.textContent = Math.floor(p) + '%';
     statusEl.textContent = STATUS[Math.min(STATUS.length-1, Math.floor((p/100)*STATUS.length))];
   }, 70);
+  setTimeout(function(){
+    clearInterval(iv);
+    fill.style.width = '100%';
+    pct.textContent = '100%';
+    statusEl.textContent = STATUS[STATUS.length-1];
+    loader.classList.add('out');
+    document.body.classList.remove('lock');
+    start();
+    setTimeout(function(){ stopRain(); loader.remove(); }, 300);
+  }, duration - fadeDuration);
 }
 
 window.addEventListener('load', boot);
